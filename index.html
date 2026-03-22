@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>俞咏沁 April - 资深雇主品牌专家</title>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f5f1eb;
+            color: #2d3436;
+            line-height: 1.8;
+            background-image: 
+                linear-gradient(90deg, rgba(200,200,200,0.1) 1px, transparent 1px),
+                linear-gradient(rgba(200,200,200,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* ===== 导航栏 ===== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #0984e3;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            font-family: 'ZCOOL KuaiLe', cursive;
+            letter-spacing: 2px;
+            transform: rotate(-2deg);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2d3436;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 8px 20px;
+            background: #74b9ff;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 3px 3px 0 #0984e3;
+        }
+
+        nav a:hover {
+            background: #fdcb6e;
+            transform: translateY(-3px) rotate(1deg);
+            box-shadow: 5px 5px 0 #e17055;
+        }
+
+        /* ===== 容器 ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        section {
+            margin-bottom: 100px;
+            scroll-margin-top: 80px;
+        }
+
+        h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #2d3436;
+            font-family: 'ZCOOL KuaiLe', cursive;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            background: #fff;
+            padding: 10px 40px;
+            border: 3px solid #2d3436;
+            box-shadow: 6px 6px 0 #74b9ff;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            padding: 60px;
+            margin: 40px;
+            background: #fff;
+            border: 3px solid #2d3436;
+            box-shadow: 10px 10px 0 rgba(9, 132, 227, 0.3);
+            position: relative;
+            transform: rotate(1deg);
+        }
+
+        .hero::before {
+            content: '📌';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            font-size: 30px;
+            transform: rotate(-15deg);
+        }
+
+        .hero::after {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: 40px;
+            font-size: 25px;
+        }
+
+        .hero-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+        }
+
+        .hero-text {
+            transform: rotate(-1deg);
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #0984e3;
+            font-family: 'ZCOOL KuaiLe', cursive;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 0 #fdcb6e;
+        }
+
+        .tagline {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e17055;
+            margin-bottom: 15px;
+            background: #ffeaa7;
+            padding: 8px 20px;
+            display: inline-block;
+            transform: rotate(2deg);
+            border: 2px solid #2d3436;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #636e72;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #2d3436;
+            flex-wrap: wrap;
+        }
+
+        .contact-info span {
+            background: #dfe6e9;
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 2px solid #2d3436;
+            box-shadow: 3px 3px 0 #b2bec3;
+        }
+
+        /* 照片区域 */
+        .hero-photo {
+            position: relative;
+            transform: rotate(3deg);
+        }
+
+        .hero-photo::before {
+            content: '🎯';
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            font-size: 35px;
+            z-index: 10;
+            transform: rotate(15deg);
+        }
+
+        .profile-pic {
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            border: 4px solid #2d3436;
+            box-shadow: 8px 8px 0 rgba(253, 203, 110, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: rotate(-2deg) scale(1.02);
+            box-shadow: 12px 12px 0 rgba(253, 203, 110, 0.8);
+        }
+
+        /* ===== 职业履历时间轴 ===== */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                #0984e3 0,
+                #0984e3 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: 80px;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: #fdcb6e;
+            border: 4px solid #2d3436;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: #fff;
+            padding: 30px;
+            border: 3px solid #2d3436;
+            box-shadow: 6px 6px 0 rgba(116, 185, 255, 0.5);
+            position: relative;
+            transform: rotate(-1deg);
+        }
+
+        .timeline-content:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow: 8px 8px 0 rgba(116, 185, 255, 0.7);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            text-align: left;
+            transform: rotate(1deg);
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            color: #0984e3;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: #dfe6e9;
+            display: inline-block;
+            padding: 5px 15px;
+            border: 2px solid #2d3436;
+            transform: rotate(-2deg);
+        }
+
+        .timeline-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #2d3436;
+            margin-bottom: 8px;
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
+
+        .timeline-company {
+            font-size: 15px;
+            color: #e17055;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .timeline-description {
+            font-size: 14px;
+            color: #636e72;
+            line-height: 1.8;
+        }
+
+        .timeline-description li {
+            margin-bottom: 10px;
+            list-style: none;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline-description li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .timeline-images-side {
+            flex: 0 0 35%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transform: rotate(2deg);
+        }
+
+        .timeline-item:nth-child(even) .timeline-images-side {
+            transform: rotate(-2deg);
+        }
+
+        .timeline-images-side img {
+            width: 100%;
+            height: auto;
+            border: 3px solid #2d3436;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            background: #fff;
+            padding: 5px;
+        }
+
+        .timeline-images-side img:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.15);
+        }
+
+        /* ===== 案例展示 ===== */
+        .cases-section {
+            background: #fff;
+            padding: 50px 40px;
+            border: 3px solid #2d3436;
+            box-shadow: 10px 10px 0 rgba(253, 203, 110, 0.4);
+            position: relative;
+            transform: rotate(-1deg);
+        }
+
+        .cases-section::before {
+            content: '🎨';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            background: #fff;
+            padding: 0 20px;
+        }
+
+        .cases-scroll {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .case-card {
+            background: #fff;
+            border: 3px solid #2d3436;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            box-shadow: 5px 5px 0 rgba(116, 185, 255, 0.5);
+            position: relative;
+        }
+
+        .case-card::after {
+            content: '🔗';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 20px;
+            opacity: 0.7;
+        }
+
+        .case-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 8px 8px 0 rgba(116, 185, 255, 0.7);
+        }
+
+        .case-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ===== 提示文字 ===== */
+        .section-hint {
+            text-align: center;
+            color: #636e72;
+            margin-bottom: 30px;
+            font-size: 14px;
+            background: #ffeaa7;
+            padding: 10px 25px;
+            display: inline-block;
+            border: 2px solid #2d3436;
+            transform: rotate(1deg);
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%) rotate(1deg);
+        }
+
+        /* ===== 页脚 ===== */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #636e72;
+            font-size: 14px;
+        }
+
+        /* ===== 装饰元素 ===== */
+        .deco-star {
+            position: absolute;
+            font-size: 20px;
+            color: #fdcb6e;
+        }
+
+        /* ===== 响应式设计 ===== */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 15px;
+                flex-wrap: wrap;
+            }
+
+            nav ul {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 10px;
+                width: 100%;
+            }
+
+            nav a {
+                font-size: 12px;
+                padding: 6px 10px;
+                box-shadow: 2px 2px 0 #e17055;
+            }
+
+            .hero {
+                margin: 15px;
+                padding: 25px 20px;
+                transform: none;
+                border-width: 2px;
+                box-shadow: 5px 5px 0 rgba(9, 132, 227, 0.3);
+            }
+
+            .hero-content {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .hero-text {
+                transform: none;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+                text-shadow: 2px 2px 0 #fdcb6e;
+            }
+
+            .tagline {
+                font-size: 16px;
+                padding: 6px 15px;
+                transform: none;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .contact-info {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .contact-info span {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .hero-photo {
+                transform: none;
+            }
+
+            .profile-pic {
+                width: 220px;
+                height: 220px;
+                border-width: 3px;
+                box-shadow: 5px 5px 0 rgba(253, 203, 110, 0.6);
+            }
+
+            h2 {
+                font-size: 24px;
+                padding: 8px 20px;
+                transform: translateX(-50%) rotate(0deg);
+                border-width: 2px;
+                box-shadow: 4px 4px 0 #74b9ff;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            section {
+                margin-bottom: 60px;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                gap: 15px;
+                margin-bottom: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+                text-align: left !important;
+                transform: none !important;
+                padding: 20px;
+                border-width: 2px;
+                box-shadow: 4px 4px 0 rgba(116, 185, 255, 0.5);
+            }
+
+            .timeline-dot {
+                left: 15px;
+                width: 20px;
+                height: 20px;
+            }
+
+            .timeline-title {
+                font-size: 18px;
+            }
+
+            .timeline-company {
+                font-size: 13px;
+            }
+
+            .timeline-description {
+                font-size: 13px;
+            }
+
+            .timeline-images-side {
+                flex: none;
+                width: 100%;
+                flex-direction: row;
+                overflow-x: scroll;
+                -webkit-overflow-scrolling: touch;
+                transform: none !important;
+                gap: 10px;
+                padding: 10px 0;
+            }
+
+            .timeline-images-side img {
+                flex: 0 0 auto;
+                width: 180px;
+                border-width: 2px;
+                padding: 3px;
+            }
+
+            .cases-section {
+                transform: none;
+                padding: 30px 15px;
+                border-width: 2px;
+                box-shadow: 5px 5px 0 rgba(253, 203, 110, 0.4);
+            }
+
+            .cases-section::before {
+                font-size: 30px;
+            }
+
+            .cases-scroll {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .case-card {
+                border-width: 2px;
+                box-shadow: 3px 3px 0 rgba(116, 185, 255, 0.5);
+            }
+
+            .section-hint {
+                font-size: 12px;
+                padding: 8px 15px;
+                transform: translateX(-50%) rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="logo">April Yu ✨</div>
+        <ul>
+            <li><a onclick="scrollToSection('hero')">🏠 首页</a></li>
+            <li><a onclick="scrollToSection('experience')">💼 履历</a></li>
+            <li><a onclick="scrollToSection('cases')">🎨 案例</a></li>
+            <li><a href="mailto:april_yqyu@163.com">📧 联系</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>俞咏沁 April</h1>
+                <p class="tagline">资深雇主品牌 & 企业文化专家 🎯</p>
+                <p class="subtitle">用创意和数据，让品牌与人心相连 💡<br>10年+ 互联网雇主品牌建设经验</p>
+                <div class="contact-info">
+                    <span>📍 杭州</span>
+                    <span>📱 137-6413-6952</span>
+                    <span>📧 april_yqyu@163.com</span>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <img src="http://nos-jd.163yun.com/jdymusic/uploads/1774174218423_5c471ca2-5c08-4684-a60c-ae6632794b3f.compressed.jpg" alt="俞咏沁 April" class="profile-pic">
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- 职业履历时间轴 -->
+        <section id="experience">
+            <h2>💼 职业履历</h2>
+            <div class="timeline">
+                <!-- 网易 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">📅 2024.12 - 至今</div>
+                        <div class="timeline-title">资深雇主品牌 & 企业文化专员</div>
+                        <div class="timeline-company">🏢 网易集团 · 雷火事业群</div>
+                        <div class="timeline-description">
+                            <ul>
+                                <li>负责雷火校招全流程品宣支持，全面升级对外品质和品牌感</li>
+                                <li>小红书粉丝增长至1.8w（增幅171.3%），开创轻量化直播</li>
+                                <li>主导雷火内部文化体系化落地：搭建创新奖完整体系</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-images-side">
+                        <img src="http://nos-jd.163yun.com/jdymusic/uploads/1774181495060_5d41dc8f-6988-4f08-8771-1fe2ba8d9e80.compressed.jpg" alt="雷火创新奇妙夜团队">
+                    </div>
+                </div>
+
+                <!-- 阿里钉钉 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">📅 2023.5 - 2024.12</div>
+                        <div class="timeline-title">高级产品解决方案架构师</div>
+                        <div class="timeline-company">🏢 阿里巴巴集团 · 钉钉 · 组织变革业务部</div>
+                        <div class="timeline-description">
+                            <ul>
+                                <li>负责自研组织变革相关产品解决方案，服务赛力斯、绿城、伊利等</li>
+                                <li>搭建产品从0到1的商业化链路，运营15+外部生态伙伴</li>
+                                <li>深挖企业管理痛点，提供HR数字化转型咨询</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-images-side">
+                        <img src="http://nos-jd.163yun.com/jdymusic/uploads/1774181955899_4ee03dcd-1907-4209-969d-639b41c99a66.jpg" alt="伊利演讲">
+                        <img src="http://nos-jd.163yun.com/jdymusic/uploads/1774181956291_4e0d5a14-6708-4d25-98cb-bd8fc0192709.compressed.jpg" alt="钉钉团队">
+                    </div>
+                </div>
+
+                <!-- 阿里全球人才招聘 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">📅 2021.8 - 2023.5</div>
+                        <div class="timeline-title">雇主品牌专家</div>
+                        <div class="timeline-company">🏢 阿里巴巴集团 · 全球人才招聘</div>
+                        <div class="timeline-description">
+                            <ul>
+                                <li>内外部EVP洞察，主办内部洞察IP活动"虾条会"</li>
+                                <li>集团校招项目营销PM，运营脱口秀宣讲会、实习生日记等</li>
+                                <li>运营员工活动：实习生的夏天、宠物工牌聚会、儿童节电影院</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-images-side">
+                        <img src="http://nos-jd.163yun.com/jdymusic/uploads/1774183370123_4b702c01-c0d4-4b49-a8fb-7429ec09e4bd.compressed.jpg" alt="儿童节电影院活动">
+                        <img src="http://nos-jd.163yun.com/jdymusic/uploads/1774183327684_4bf03b3b-881c-41b3-a42b-468eeff02a3d.compressed.jpg" alt="宠物工牌活动">
+                    </div>
+                </div>
+
+                <!-- 毕马威 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">📅 2017.11 - 2021.8</div>
+                        <div class="timeline-title">校招团队负责人 / 全国雇品负责人</div>
+                        <div class="timeline-company">🏢 毕马威 · 华东及华西区 <span style="color: #999;">（管理5人团队）</span></div>
+                        <div class="timeline-description">
+                            <ul>
+                                <li>全国雇品建设：微信、微博、领英渠道运营</li>
+                                <li>人力相关奖项评选：TOP Employer、HR Asia等</li>
+                                <li>全流程负责校招项目，年招募350名毕业生、300名实习生</li>
+                                <li>策划执行校园宣讲、公司开放日、大型晚宴（350人）</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-images-side">
+                        <img src="http://nos-jd.163yun.com/jdymusic/uploads/1774183715963_df8a34d6-eda5-41b1-a83f-0b9f28ec7888.compressed.jpg" alt="演讲主持">
+                        <img src="http://nos-jd.163yun.com/jdymusic/uploads/1774183716354_539b92a4-93a6-4629-a54c-45ea60def7dc.compressed.jpg" alt="Elite Programme团队">
+                        <img src="http://nos-jd.163yun.com/jdymusic/uploads/1774183716717_5fac2374-b956-407d-9ea2-4d2f2fff120c.compressed.jpg" alt="颁奖典礼">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 案例展示 -->
+        <section id="cases" class="cases-section">
+            <h2>部分案例展示</h2>
+            <p class="section-hint">点击卡片可跳转查看详情 ↗️</p>
+
+            <div class="cases-scroll">
+                <a href="https://www.xiaohongshu.com/discovery/item/697b3b71000000002801fecd?source=webshare&xhsshare=pc_web&xsec_token=ABKpqIWNTJSdlBtQUjiWOScW27bawaeM0OrSJoaXldPoQ=&xsec_source=pc_share" target="_blank" class="case-card"><img src="http://nos-jd.163yun.com/jdymusic/uploads/1774180611000_651704e1-c942-4b42-b20b-866f9ef2ddeb.compressed.jpg" alt="《上什么班》系列视频"></a>
+                <a href="https://www.xiaohongshu.com/discovery/item/68ea341700000000040209b1?source=webshare&xhsshare=pc_web&xsec_token=ABs-Hn10Acxtg-LQjsea7vISBF9iATdkOFUNnBTQAlk6w=&xsec_source=pc_share" target="_blank" class="case-card"><img src="http://nos-jd.163yun.com/jdymusic/uploads/1774182599047_a012a8a3-9895-4861-b66a-86fcf552762e.compressed.jpg" alt="合照有🎁| 送礼物可以不薅秃小师妹的头发嘛"></a>
+                <a href="https://www.xiaohongshu.com/discovery/item/6811bd48000000002100d817?source=webshare&xhsshare=pc_web&xsec_token=AB0Ma3dduEO-RGuUC2s-6XS9cOx9rgkFdS_dksK8wwF14=&xsec_source=pc_share" target="_blank" class="case-card"><img src="http://nos-jd.163yun.com/jdymusic/uploads/1774182999080_ee414fde-8da4-4e42-8a1f-3d0b8fbe391b.compressed.jpg" alt="AI歌曲MV（网申DDL提醒）"></a>
+                <a href="https://www.xiaohongshu.com/discovery/item/68b6cb62000000001b020e12?source=webshare&xhsshare=pc_web&xsec_token=ABPaST_s1XpGoF6U2TDw93mDMhRe1D52YhXwJ1Sgz93UM=&xsec_source=pc_share" target="_blank" class="case-card"><img src="http://nos-jd.163yun.com/jdymusic/uploads/1774185547588_1177bb83-1a0b-4354-8fef-e1893c3ce90a.compressed.jpg" alt="网易HR的一日结算"></a>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 俞咏沁 April ✨ 用创意点亮品牌</p>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
